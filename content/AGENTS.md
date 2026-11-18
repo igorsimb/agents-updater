@@ -23,6 +23,20 @@ These instructions are the shared baseline for work in projects that install thi
   relevant failures before handing off. Do not repeat checks that add no confidence.
 - Keep comments for non-obvious intent, constraints, or trade-offs. Do not add comments that restate the code.
 
+## Delegating reviews
+
+- When asking a reviewer subagent to review a feature or fix, give it the original user request, relevant later
+  clarifications, acceptance criteria, and agreed constraints. Recover these from the conversation or referenced
+  documents; do not ask the user to repeat context already available.
+- Quote the relevant requirements where practical. If condensing them, preserve their meaning and distinguish explicit
+  requirements from your assumptions. An implementation summary must not replace the requirements.
+- Identify the change to review with the relevant diff, base revision, or files, and provide any relevant plan and
+  verification results. Keep implementation decisions and claims of completion separate from the intended behavior.
+- Ask the reviewer to assess both the implementation and whether tests independently protect the intended behavior,
+  including meaningful failure cases. Do not frame the task as confirming that the implementation is correct.
+- If essential requirements are unavailable or ambiguous, identify the gap in the handoff and request clarification
+  when it prevents a reliable review. Do not infer the intended behavior solely from the code or its tests.
+
 ## Editing conventions
 
 - Preserve public behavior unless the request changes it.
