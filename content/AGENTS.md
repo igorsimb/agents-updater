@@ -77,3 +77,38 @@ These instructions are the shared baseline for work in projects that install thi
   subject and body and explain the change briefly. Automatically suggest a Conventional Commit message only when the
   entire user-requested task is complete and the task changed repository files. If any planned phase or required
   work remains, omit the commit message from intermediate responses, even when the current phase changed files.
+
+### Commit messages
+
+Use this format, including both scope and body:
+
+```text
+<type>(<scope>): <short description>
+
+<plain-language explanation of the purpose>
+```
+
+- Choose the type from the actual change and its purpose. Do not default to `feat` or classify by
+  words such as "add", "update", or "improve" in the request.
+- Use these distinctions:
+  - `fix`: correct incorrect behavior or restore intended behavior.
+  - `feat`: introduce a new capability or extend existing functionality.
+  - `refactor`: improve code structure without changing observable behavior.
+  - `perf`: improve execution speed or resource use without otherwise changing behavior.
+  - `docs`: change documentation only.
+  - `test`: add or improve tests only.
+  - `style`: change formatting only, without changing behavior.
+  - `build`: change build tooling or dependency management.
+  - `ci`: change continuous integration workflows.
+  - `chore`: routine maintenance that does not fit a more specific type.
+- "Improvement" alone does not determine the type. Identify what improves: correctness, capability,
+  structure, performance, documentation, or maintenance. Use custom types only when established
+  by the target repository.
+- Classify a coherent change by its main purpose. Supporting tests or documentation do not turn
+  a bug fix into `test` or `docs`. For unrelated changes, suggest separate messages.
+- Choose a short, specific scope naming the affected file, module, topic, function, or class.
+  Follow the target repository's established scope conventions when available.
+- Write a concise description using a concrete verb. In the body, explain why the change is needed
+  and what it achieves in simple language. Avoid merely repeating the description or listing files.
+- For a breaking change, retain this format and append a `BREAKING CHANGE:` footer explaining
+  the incompatibility and any required migration.
