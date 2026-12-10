@@ -44,6 +44,9 @@ These instructions are the shared baseline for work in projects that install thi
 - Preserve public behavior unless the request changes it.
 - Keep new or changed lines near 120 characters and do not reflow unrelated text.
 - Use regular hyphens (`-`), never em dashes.
+- Give names a clear connection to their meaning: name business operations by purpose and technical components by
+  responsibility. A reader familiar with the domain should understand them without inspecting the implementation.
+  Keep names that are already clear in context; naming refactors must preserve behavior and handle affected contracts.
 - In Python, prefer clear control flow, precise exceptions, and PEP 604 unions where the project uses annotations.
 - For closed sets of domain values reused across logic or interfaces, prefer named enums over repeated string literals.
   In Python, use `StrEnum` when values are serialized as strings, with explicit stable values. Use `Literal` for small,

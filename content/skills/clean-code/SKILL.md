@@ -54,14 +54,42 @@ coherent solution, not merely the fewest changed lines.
   different policies. Prefer small duplication over an abstraction with unrelated modes or flags.
 - Extract a helper when it clarifies a meaningful concept, centralizes a shared rule, or separates logic from I/O for
   useful testing. Keep abstractions at a consistent level.
-- Choose names that reveal purpose and distinguish concepts clearly.
-- Use the same module name for the same responsibility across the project; different names require a meaningful
-  responsibility difference.
 - Make mutation, state changes, and I/O apparent at the appropriate boundary. Avoid hidden side effects.
 - Follow the established error contract. Catch failures where meaningful recovery or useful context is possible. Avoid
   silent fallback, broad catches that hide defects, and changes to public failure behavior during a refactor.
 - Use comments for non-obvious intent, constraints, or trade-offs. Improve the code instead of commenting on obvious
   mechanics.
+
+## Naming
+
+Names should have a clear, logical connection to their meaning. Name business operations by purpose and technical
+components by responsibility. Readers familiar with the domain should understand names without reading the
+implementation.
+
+- Name workflow stages after the work performed. In an invoice workflow, `EXTRACT_INVOICE_DETAILS` explains the work;
+  `MODEL` identifies only the tool used to do it.
+- Name states after the condition that actually holds. After a payment request has been sent but its outcome is unknown,
+  `UNCONFIRMED` describes it; `PAID` asserts an unverified outcome and `SENDING` implies ongoing transmission.
+- Make counters identify what they count. In a report with several totals, `approved_invoice_count` is clearer than
+  `complete`; a local `count` may suffice when only one collection is in scope.
+- Make function names reflect their action and side effects. `save_customer` implies persistence; for a function that
+  only mutates an in-memory customer, `update_customer_details` may be more accurate. Do not add I/O to justify a name.
+- Make predicates describe the condition they actually test. If `is_cancelled` also matches expired and completed jobs,
+  a name such as `should_stop_processing` may fit its callers. Do not narrow the condition merely to fit the old name.
+- Preserve meaningful technical terminology: `model_id` identifies a model and `cache_key` identifies a cache key.
+- Same responsibility, same module name; different names require a meaningful responsibility difference. Apply this
+  within the project's conventions, not as a universal file layout across unrelated projects.
+
+These examples illustrate reasoning, not mandatory replacements. Assess names using their domain, scope, callers, and
+actual behavior. Prefer enough detail to distinguish the concept, not maximum verbosity, rigid templates, synonym churn,
+or renaming already-clear identifiers. If meaning is uncertain, inspect the owning code and requirements rather than
+guessing from the existing name.
+
+For naming refactors, check affected callers, imports, tests, documentation, and external or persisted contracts. Handle
+compatibility explicitly with the smallest appropriate migration or compatibility measure when needed; changing an
+internal name need not change a serialized value or public field. Historical records may legitimately retain old names.
+Preserve behavior unless a behavior change is separately authorized. Verify affected behavior and compatibility, not
+just that the old spelling is absent.
 
 ## Verification
 
@@ -76,6 +104,3 @@ implementation, remove unnecessary additions within the authorized scope; tests 
 
 For reviews, lead with the highest-impact evidence-based finding. Separate concrete correctness, compatibility, security,
 performance, or maintenance risks from style preferences.
-
-When evaluating changes to this skill or the model using it, use [evaluation cases](references/evaluation-cases.md).
-These cases are for skill maintenance; do not load or run them during ordinary coding tasks.
