@@ -91,6 +91,20 @@ internal name need not change a serialized value or public field. Historical rec
 Preserve behavior unless a behavior change is separately authorized. Verify affected behavior and compatibility, not
 just that the old spelling is absent.
 
+## Python module docstrings
+
+- Lead with a clear explanation for someone unfamiliar with the module: what it does and why it exists. Use familiar
+  words and concrete actions; a compressed list of technical responsibilities is not enough.
+- When useful, explain the flow in a short opening paragraph: what comes in, what the module does with it, and what
+  comes out. For example: "Handle invoice submission requests. Validate the submitted data, call the invoice service,
+  and return the result."
+- When technical details are useful, put them after the introduction in a separate paragraph. Explain execution models,
+  dependencies, boundaries or constraints only when they help readers understand how the module works.
+- Keep simple modules brief. Do not repeat imports, list every function, restate obvious code, include temporary
+  implementation-phase notes, or force the same template onto every file.
+- Apply this guidance to new modules and modules substantially changed by the task. Keep docstrings accurate when
+  behavior changes; do not rewrite unrelated files solely to update their docstrings.
+
 ## Verification
 
 Test the main observable behavior and changed edge cases, not implementation details or incidental formatting. Preserve
