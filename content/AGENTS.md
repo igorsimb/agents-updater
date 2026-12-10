@@ -10,6 +10,8 @@ These instructions are the shared baseline for work in projects that install thi
   writes, destructive actions, purchases, or material expansion of scope.
 - For explanation, review, diagnosis, or planning requests, inspect the evidence and report findings without editing
   unless the user also asks for a change.
+- In phased work, implement only the authorized phases and requested corrections. An agreed plan does not by itself
+  authorize every phase; continue through phases already covered by the user's request.
 
 ## Working method
 

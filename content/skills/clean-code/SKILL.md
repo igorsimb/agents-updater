@@ -17,16 +17,34 @@ and the repository's established conventions unless the requested change calls f
 
 - Inspect relevant implementation, nearby tests, and established patterns before writing code. For new code, inspect
   its intended callers and integration points where they exist. Read more only when the result depends on it.
+- Compare with the closest existing implementation before adding structure. Reuse its simpler patterns where they
+  fit, but justify differences through actual behavior rather than copying every field or helper.
 - Identify the behavior that must remain stable, including return values, ordering, mutation, failure contracts, and
   externally visible side effects where relevant. Inspect callers when those contracts are unclear.
 - Make the smallest coherent implementation that satisfies the requested behavior. Do not refactor adjacent code
   without a present benefit.
-- Ground new structures and structural changes in current requirements or a concrete maintenance problem, such as a rule
-  duplicated across callers, a dependency that prevents focused testing, or a change that requires unrelated modules to
-  move together. Prefer the smallest coherent solution, not merely the fewest changed lines.
 - Prefer clear names, straightforward control flow, local code, and explicit side effects over cleverness or speculative
   abstractions.
 - Treat principles as heuristics, not quotas. Avoid arbitrary limits on lines, parameters, functions, or classes.
+
+## Simplicity (KISS)
+
+Extra fields, state machines, configuration, abstractions and recovery paths need a current requirement, a concrete need
+in the agreed plan, or a demonstrated maintenance problem; possible future usefulness is not enough. Prefer the smallest
+coherent solution, not merely the fewest changed lines.
+
+- Before adding persistent state, identify the requirement it serves, its current or planned writers and readers,
+  and why existing data cannot supply it. Fields and contracts required by the agreed plan may be added before
+  their consumers are implemented, including when those consumers belong to a later phase. This preparation does not
+  authorize implementing behavior outside the requested scope.
+- Keep one authoritative representation of each fact. Derive counts and summaries from retained records by default;
+  store aggregates only for a demonstrated performance need or when the source records will be deleted. Avoid
+  duplicating settings or tracking the same operational state in multiple places.
+- Store original and normalized values separately only when preserving the original serves an explicit requirement.
+- Add abstractions and configuration when current or planned callers or required variation need them. Avoid generic
+  frameworks and speculative extension points outside the agreed plan.
+- Keep recovery state needed to resolve real failure cases, such as a saved payload needed to reconcile an uncertain
+  external write, even when a separate status field already exists.
 
 ## Code quality
 
@@ -35,8 +53,10 @@ and the repository's established conventions unless the requested change calls f
 - Share code when it represents the same rule and should change together. Keep similar code separate when it represents
   different policies. Prefer small duplication over an abstraction with unrelated modes or flags.
 - Extract a helper when it clarifies a meaningful concept, centralizes a shared rule, or separates logic from I/O for
-  useful testing. Keep abstractions at a consistent level; introduce interfaces or layers only for a present need.
+  useful testing. Keep abstractions at a consistent level.
 - Choose names that reveal purpose and distinguish concepts clearly.
+- Use the same module name for the same responsibility across the project; different names require a meaningful
+  responsibility difference.
 - Make mutation, state changes, and I/O apparent at the appropriate boundary. Avoid hidden side effects.
 - Follow the established error contract. Catch failures where meaningful recovery or useful context is possible. Avoid
   silent fallback, broad catches that hide defects, and changes to public failure behavior during a refactor.
@@ -50,7 +70,9 @@ or extend focused regression coverage when it directly protects the change. Run 
 required repository checks. Repeat or broaden checks only when changes, failures, or unresolved risks justify it, and
 report material gaps.
 
-Review the final diff for unnecessary indirection, duplicated policy, hidden side effects, and unrelated edits.
+Review the final diff for unnecessary indirection, duplicated policy, hidden side effects, and unrelated edits. Check
+additions for fields with no current or planned use, derivable values, duplicate state and unnecessary layers. During
+implementation, remove unnecessary additions within the authorized scope; tests alone do not justify added machinery.
 
 For reviews, lead with the highest-impact evidence-based finding. Separate concrete correctness, compatibility, security,
 performance, or maintenance risks from style preferences.
